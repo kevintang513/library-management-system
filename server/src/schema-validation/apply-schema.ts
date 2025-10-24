@@ -16,12 +16,52 @@ const userSchema = {
     properties: {
         name: {
             bsonType: 'string',
-            minLength: 5,
+            minLength: 1,
+            maxLength: 200,
             description: 'must be a string and is required'
         },
         isAdmin: {
             bsonType: 'bool',
             description: 'must be a boolean and is required'
+        },
+        email: {
+            bsonType: 'string',
+            pattern: '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$',
+            description: 'must be a valid email address'
+        },
+        phone: {
+            bsonType: 'string',
+            pattern: '^\\+?[1-9]\\d{1,14}$',
+            description: 'must be a valid phone number'
+        },
+        membershipType: {
+            bsonType: 'string',
+            enum: ['Standard', 'Premium', 'Student', 'Senior', 'Faculty'],
+            description: 'must be a valid membership type'
+        },
+        memberSince: {
+            bsonType: 'date',
+            description: 'must be a date'
+        },
+        maxBorrowLimit: {
+            bsonType: 'int',
+            minimum: 1,
+            maximum: 50,
+            description: 'must be an integer between 1 and 50'
+        },
+        address: {
+            bsonType: 'object',
+            properties: {
+                street: { bsonType: 'string' },
+                city: { bsonType: 'string' },
+                state: { bsonType: 'string' },
+                zipCode: { bsonType: 'string' },
+                country: { bsonType: 'string' }
+            }
+        },
+        active: {
+            bsonType: 'bool',
+            description: 'must be a boolean'
         }
     }
 };
