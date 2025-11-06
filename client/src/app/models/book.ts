@@ -1,4 +1,5 @@
 import { Review } from './review';
+import { BookCondition } from './enums';
 
 /**
  * Book model as returned by the API.
@@ -62,4 +63,15 @@ export interface Book {
      * Added for the Search Lab
      */
     bookOfTheMonth?: boolean;
+
+    edition?: string;
+    condition?: BookCondition;
+    location?: {
+        section: string;
+        shelf: string;
+        position?: number;
+    };
+    acquisitionDate?: string;
+    price?: number;
+    tags?: string[];
 }

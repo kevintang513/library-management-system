@@ -1,5 +1,6 @@
 import { ObjectId } from 'mongodb';
-import { Review } from './review';
+import { Review } from './review.js';
+import { BookCondition } from './enums.js';
 
 export interface Book {
     /**
@@ -60,4 +61,15 @@ export interface Book {
      * Added for the Search Lab
      */
     bookOfTheMonth?: boolean;
+
+    edition?: string;
+    condition?: BookCondition;
+    location?: {
+        section: string;
+        shelf: string;
+        position?: number;
+    };
+    acquisitionDate?: Date;
+    price?: number;
+    tags?: string[];
 }

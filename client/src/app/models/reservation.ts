@@ -14,4 +14,6 @@ export interface Reservation {
     }
 
     expirationDate: string;
+
+    notes?: string;
 }

@@ -41,6 +41,10 @@ interface BorrowedBook extends IssueDetailBase {
      * Boolean indicating if the book was returned.
      */
     returned: boolean;
+
+    renewalCount?: number;
+    lateFee?: number;
+    notificationSent?: boolean;
 }
 
 interface Reservation extends IssueDetailBase {
@@ -74,6 +78,8 @@ interface IssueDetailBase {
      * See https://www.mongodb.com/blog/post/building-with-patterns-the-extended-reference-pattern.
      */
     user: ReservationUser;
+
+    notes?: string;
 }
 
 export {

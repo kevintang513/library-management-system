@@ -15,4 +15,9 @@ export interface Author {
         isbn: string;
         cover: string;
     }>;
+
+    birthYear?: number;
+    nationality?: string;
+    website?: string;
+    awards?: string[];
 }

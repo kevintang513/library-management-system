@@ -94,7 +94,12 @@ class BookController {
     }
 
     public async createBook(book: Book): Promise<InsertOneResult> {
-        const result = await collections?.books?.insertOne(book);
+        const bookWithDefaults = {
+            ...book,
+            condition: book.condition || 'Good'
+        };
+        
+        const result = await collections?.books?.insertOne(bookWithDefaults);
 
         if (!result?.insertedId) {
             throw new Error(this.errors.UNKNOWN_INSERT_ERROR);
