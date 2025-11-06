@@ -21,5 +21,23 @@ await db.command({
     validationLevel: 'off'
 });
 
+await db.command({
+    collMod: 'books',
+    validator: {},
+    validationLevel: 'off'
+});
+
+await db.command({
+    collMod: 'reviews',
+    validator: {},
+    validationLevel: 'off'
+});
+
+await db.command({
+    collMod: 'issueDetails',
+    validator: {},
+    validationLevel: 'off'
+});
+
 console.log('Disabled');
 process.exit(0);

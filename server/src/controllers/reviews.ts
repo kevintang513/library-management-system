@@ -28,7 +28,10 @@ class ReviewsController {
             name: userName,
             rating: reviewBody?.rating,
             timestamp: (new Date()).getTime(),
-            bookId
+            bookId,
+            verified: false,
+            status: 'Pending',
+            helpful: 0
         } as Review;
 
         const insertResult = await collections?.reviews?.insertOne(review);

@@ -14,6 +14,11 @@ export interface Author {
      * Array of ISBNs of books written by this author. Reference to the books collection.
      */
     books: Array<string>;
+
+    birthYear?: number;
+    nationality?: string;
+    website?: string;
+    awards?: string[];
 }
 
 /**

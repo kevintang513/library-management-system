@@ -202,7 +202,10 @@ class ReservationsController {
             recordType: 'borrowedBook',
             borrowDate: new Date(Date.now()),
             dueDate: this.getDueDate(IssueDetailType.BorrowedBook),
-            returned: false
+            returned: false,
+            renewalCount: 0,
+            lateFee: 0,
+            notificationSent: false
         } as BorrowedBook;
 
         let upsertResult: UpdateResult<IssueDetail>;
